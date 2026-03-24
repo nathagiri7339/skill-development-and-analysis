@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programming Languages Ranking</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: url('https://i.pinimg.com/originals/da/01/04/da0104837dd4533c4de212ebc266ee0f.gif') no-repeat center center fixed;
+            background-size: cover;
+            color: white;
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            padding-top: 50px;
+            padding-bottom: 50px;
+            background: rgba(0, 0, 0, 0.7); /* Dark overlay for readability */
+            border-radius: 10px;
+        }
+
+        h1 {
+            margin-bottom: 30px;
+            font-size: 3.5rem;
+            text-align: center;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+            font-weight: bold;
+        }
+
+        .language-item {
+            margin-bottom: 25px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.8);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .language-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0px 15px 25px rgba(0, 0, 0, 0.9);
+            background: rgba(0, 0, 0, 0.7);
+        }
+
+        .language-name {
+            font-size: 1.75rem;
+            font-weight: bold;
+            flex: 1;
+        }
+
+        .percentage {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #00bfff;
+            margin-left: 20px;
+        }
+
+        /* Circle Progress Bar */
+        .circle {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 8px solid rgba(255, 255, 255, 0.3);
+            background: transparent;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-left: 20px;
+            overflow: hidden;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.6);
+        }
+
+        .circle .progress-bar {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            clip-path: circle(50% at 50% 50%);
+            background: linear-gradient(45deg, #00bfff, #0099cc);
+            border-radius: 50%;
+            transform: rotate(0deg);
+            transition: transform 2s ease-in-out;
+            z-index: 0;
+        }
+
+        .circle .text {
+            position: absolute;
+            font-size: 1.25rem;
+            color: #00bfff;
+            z-index: 1;
+        }
+
+        /* Progress Bar Design */
+        .progress-container {
+            width: 100%;
+            height: 20px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .progress-bar-level {
+            height: 100%;
+            background-color: #00bfff;
+            border-radius: 10px;
+            transition: width 2s ease-in-out;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .language-item {
+                margin-bottom: 15px;
+                padding: 15px;
+            }
+
+            .language-name {
+                font-size: 1.5rem;
+            }
+
+            .percentage {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Programming Languages Ranking</h1>
+    
+        {% for language in languages_data %}
+            {% set language_name = language['Programming Language'] %}
+            {% set usage_percent = language['Usage (%)'] %}
+            
+            <div class="language-item">
+                <div class="language-name">{{ language_name }}</div>
+                <div class="d-flex align-items-center">
+                    <!-- Circle Progress Bar -->
+                    <div class="circle">
+                        <div class="progress-bar" style="transform: rotate({{ 3.6 * usage_percent }}deg);"></div>
+                        <div class="text">{{ usage_percent | round(2) }}%</div>
+                    </div>
+                    <!-- Progress Bar Level (Horizontal) -->
+                    <div class="progress-container" style="flex: 1;">
+                        <div class="progress-bar-level" style="width: {{ usage_percent }}%;"></div>
+                    </div>
+                    <div class="percentage">{{ usage_percent | round(2) }}%</div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+    
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

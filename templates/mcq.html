@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiple Choice Questions</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* Full screen background GIF */
+        body {
+            background: url('https://i.pinimg.com/originals/64/fe/5b/64fe5b3b17ad480bc54305da2d7c6428.gif') no-repeat center center fixed;
+            background-size: cover;
+            color: white;
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            flex-grow: 1;
+              /* Enable vertical scrolling if needed */
+            padding: 20px;
+        }
+
+        h1 {
+            margin-bottom: 40px;
+            font-size: 36px;
+            font-weight: bold;
+        }
+
+        .btn-group {
+            margin: 20px 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .btn {
+            transition: transform 0.3s ease-in-out, background-color 0.3s ease-in-out;
+        }
+
+        .btn:hover {
+            background-color: #0056b3;
+            transform: scale(1.05);
+        }
+
+        .form-container {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            width: 600px;
+            max-width: 90%;
+            animation: slideIn 0.8s ease-in-out;
+            margin-bottom: 50px;
+        }
+
+        @keyframes slideIn {
+            0% { transform: translateY(50px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        .questions {
+            display: none;
+        }
+
+        .question {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .question p {
+            font-size: 18px;
+        }
+
+        .choices label {
+            display: block;
+            font-size: 16px;
+            padding: 12px;
+            background: #333;
+            border-radius: 8px;
+            margin: 8px 0;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+
+        .choices input[type="radio"]:checked + label {
+            background: #007bff;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .choices label:hover {
+            background: #444;
+            transform: scale(1.03);
+        }
+
+        button[type="submit"] {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            font-size: 18px;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-top: 20px;
+            transition: background-color 0.3s ease-in-out, transform 0.2s;
+            width: 100%;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #0056b3;
+            transform: scale(1.05);
+        }
+
+        h3 {
+            font-size: 24px;
+            text-decoration: underline;
+            margin-bottom: 20px;
+        }
+
+        /* Responsiveness */
+        @media (max-width: 768px) {
+            .form-container {
+                width: 100%;
+                padding: 25px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            button[type="submit"] {
+                font-size: 16px;
+                padding: 12px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container text-center content">
+        <h1>Multiple Choice Questions</h1>
+
+        <!-- Skill selection buttons -->
+        <div class="btn-group">
+            {% for skill in questions.keys() %}
+                <button type="button" class="btn btn-info" onclick="showQuestions('{{ skill }}')">
+                    {{ skill }}
+                </button>
+            {% endfor %}
+        </div>
+
+        <form method="POST" class="form-container mx-auto">
+            {% for skill, questions in questions.items() %}
+                <div class="skill-section questions" id="{{ skill }}">
+                    <h3>{{ skill }} Questions</h3>
+                    {% for index, (question, correct_answer, choices) in questions %}
+                        <div class="question">
+                            <p>{{ question }}</p>
+                            <div class="choices">
+                                {% for choice in choices %}
+                                    <input type="radio" name="user_answers_{{ skill }}_{{ index }}" id="choice_{{ skill }}_{{ index }}_{{ loop.index }}" value="{{ choice }}" required>
+                                    <label for="choice_{{ skill }}_{{ index }}_{{ loop.index }}">{{ choice }}</label>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-primary">Submit Answers</button>
+        </form>
+    </div>
+
+    <script>
+        // Function to show the questions based on the skill clicked
+        function showQuestions(skill) {
+            // Hide all questions
+            const allQuestions = document.querySelectorAll('.questions');
+            allQuestions.forEach(function (questionDiv) {
+                questionDiv.style.display = 'none';
+            });
+
+            // Show the questions for the selected skill
+            const selectedQuestions = document.getElementById(skill);
+            if (selectedQuestions) {
+                selectedQuestions.style.display = 'block';
+            }
+        }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

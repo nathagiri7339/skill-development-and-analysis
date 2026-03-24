@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Animation library -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: url('https://i.pinimg.com/originals/17/ec/4d/17ec4d0b9d0f6aae55cca07095a10e48.gif') no-repeat center center fixed;
+            background-size: cover;
+            height: 100vh;
+            color: rgb(128, 126, 126);
+        }
+
+        .content {
+            background-color: rgba(0, 0, 0, 0.7); /* Dark overlay for text readability */
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 50px;
+        }
+
+        .heading {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .subheading {
+            font-size: 1.5rem;
+            margin-top: 20px;
+        }
+
+        .list-item {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="content animate__animated animate__fadeIn">
+            <h1 class="heading">Welcome to your Dashboard</h1>
+            
+            <h2 class="subheading">Previous Scores</h2>
+            {% if previous_scores %}
+                <ul class="list-group">
+                    {% for skill, score in previous_scores.items() %}
+                        <li class="list-group-item list-item">
+                            <strong>{{ skill }}:</strong> {{ score }}%
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>No previous scores available.</p>
+            {% endif %}
+            
+            <h2 class="subheading">Recommendations</h2>
+            {% if recommendations %}
+                <ul class="list-group">
+                    {% for skill, recommendation in recommendations.items() %}
+                        <li class="list-group-item list-item">
+                            <strong>{{ skill }}:</strong>
+                            {% if recommendation.type == 'tutorials' %}
+                                <p>Recommended Tutorials:</p>
+                                <ul>
+                                    {% for link in recommendation.links %}
+                                        <li><a href="{{ link }}" target="_blank">{{ link }}</a></li>
+                                    {% endfor %}
+                                </ul>
+                            {% elif recommendation.type == 'Courses' %}
+                                <p>Recommended Courses:</p>
+                                <ul>
+                                    {% for link in recommendation.links %}
+                                        <li><a href="{{ link }}" target="_blank">{{ link }}</a></li>
+                                    {% endfor %}
+                                </ul>
+                            {% elif recommendation.type == 'Praise' %}
+                                <p>{{ recommendation.message }}</p>
+                            {% endif %}
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>No recommendations available.</p>
+            {% endif %}
+            
+            <a href="{{ url_for('logout') }}" class="btn btn-primary mt-3">Logout</a>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS and dependencies -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.0/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

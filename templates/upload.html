@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Resume</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* Body Styling */
+        body {
+            background: url('https://i.pinimg.com/originals/5c/52/5b/5c525b096e783bd39c1591d26da115b2.gif') no-repeat center center fixed; /* Add your background GIF URL */
+            background-size: cover;
+            color: white;
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            animation: backgroundMove 10s infinite linear;
+        }
+
+        @keyframes backgroundMove {
+            0% { background-position: 0 0; }
+            100% { background-position: 100% 100%; }
+        }
+
+        h1 {
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+            font-size: 2.8rem;
+            animation: fadeIn 2s ease-in-out;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .form-container {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        label {
+            margin-top: 15px;
+            font-size: 1.1rem;
+            display: block;
+        }
+
+        .form-control {
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            padding: 10px;
+            font-size: 1rem;
+            color: #333;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: #007BFF;
+            outline: none;
+        }
+
+        .btn {
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 18px;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            background-color: #0056b3;
+            transform: scale(1.1);
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        li {
+            background: rgba(255, 255, 255, 0.2);
+            margin: 5px 0;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        /* Container to hold the buttons */
+.dashboard-links-container {
+    position: absolute; /* Positioning relative to the nearest positioned ancestor */
+    top: 20px; /* Distance from the top of the page */
+    right: 20px; /* Distance from the right edge of the page */
+    display: flex; /* Align buttons horizontally */
+    gap: 10px; /* Space between buttons */
+}
+
+.dashboard-link {
+    font-size: 18px;
+    color: white;
+    text-decoration: none; /* Removes underline */
+    background-color: #007BFF;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); /* Adds shadow for a 3D effect */
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.dashboard-link:hover {
+    background-color: #0056b3; /* Darkens the background on hover */
+    transform: scale(1.05); /* Adds a slight zoom effect on hover */
+}
+
+.dashboard-link:active {
+    background-color: #004085; /* Further darkens when clicked */
+    transform: scale(1); /* Resets zoom effect on click */
+}
+
+.dashboard-link:focus {
+    outline: none; /* Removes the outline when the button is focused */
+    box-shadow: 0 0 0 2px rgba(38, 143, 255, 0.8); /* Adds a blue focus ring */
+}
+
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .form-container {
+                width: 90%;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-links-container">
+        <a href="{{ url_for('dashboard') }}" class="dashboard-link">Dashboard</a>
+        <a href="{{ url_for('rank') }}" class="dashboard-link">Rank</a>
+    </div>
+    
+    <h1>Upload Resume</h1>
+    <div class="form-container">
+        <form method="POST" enctype="multipart/form-data">
+            <div class="mb-3">
+                <label for="resume" class="form-label">Resume:</label>
+                <input type="file" name="resume" class="form-control" required>
+            </div>
+            <button type="submit" class="btn">Upload</button>
+        </form>
+    </div>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <ul>
+                {% for message in messages %}
+                    <li>{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    {% endwith %}
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
